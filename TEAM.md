@@ -18,5 +18,5 @@ Tên nhóm: 2AE · Lớp: L3B · Repo: K5-L3B-Track3-Day21-2AE-LoRASFT
 ## PhamLeChuan-2A202603784
 
 - Checkpoint đã làm: CP1, CP4
-- Đã làm gì: [viết 2–3 câu]
+- Đã làm gì: Thực hiện kiểm tra tỷ lệ token được tính loss (Mask Audit) ở CP1 và phân tích cơ chế che phần `tool result` cũng như prompt hệ thống trong dữ liệu huấn luyện LogiX. Phụ trách CP4 gộp LoRA adapter vào mô hình gốc, xuất sang định dạng GGUF (`f16`, `Q8_0`, `Q4_K_M`), đánh giá lại hiệu năng trên tập dev qua `llama.cpp` (`results/export.json`) và tải các file GGUF lên Google Drive. Ngoài ra, tham gia tổng hợp số liệu và hoàn thiện nội dung báo cáo (`submission/REPORT.md`, `TEAM.md`).
 - Đóng góp: 50%

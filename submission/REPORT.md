@@ -7,7 +7,7 @@ Link adapter: https://drive.google.com/drive/folders/1tLEfuBqmwdIrKwhBEdcB49jmXS
 Công cụ AI đã dùng: Claude Code (lập kế hoạch, hướng dẫn chạy, kiểm tra kết quả) [điền thêm công cụ B đã dùng, hoặc xoá ô này]
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Ở mode mặc định, loss chỉ tính trên quyết định gọi tool cuối của assistant: 37/1194 token (3.1%); system prompt, user prompt và tool result bị mask. Tool result là phản hồi từ môi trường, không phải nội dung model cần tự sinh; nếu dùng `--mode everything`, cả 1194 token, kể cả tool result, sẽ bị tính loss. Khi render nguyên trajectory, chỉ 1/4 lượt có prefix khớp vì template Qwen3 thêm khối `<think></think>` rỗng ở lượt assistant cuối; pipeline tách mỗi quyết định thành một dòng train để quyết định cần học luôn là lượt cuối và có prefix đúng.
 
 ## 2 · Train
 Config: r=16, α=32, all-linear, lr 2e-4, 1 epoch (effective batch 8, 130 step, seed 21, fp16 trên T4) · rows: 1040 (3.1% token được tính loss; pool 1058 → 782 PASS → 727 sau khử trùng) · thời gian: 11.0 phút.
@@ -31,10 +31,11 @@ Task dev cùng dạng với task train (chỉ tách theo `task_id`), nên mức 
 ## 4 · Export
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+| trước export (HF) | — | 0.9333 |
+| n21-Q8_0.gguf | 639.4 | 1.0000 |
+| n21-Q4_K_M.gguf | 396.7 | 0.8667 |
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+Quá trình export sang định dạng `Q8_0` giữ nguyên chất lượng (thậm chí nhỉnh hơn do sai số mẫu nhỏ trên 30 task) trong khi giảm dung lượng xuống còn 639.4 MB, còn bản `Q4_K_M` giảm thêm dung lượng (396.7 MB) nên độ chính xác `pass^k` giảm nhẹ từ `0.9333` xuống `0.8667`. Chat template của Qwen được đóng gói đầy đủ bên trong metadata của file GGUF (đã kiểm chứng đạt 100% format đúng khi chạy trên `llama.cpp`).
 
 ## 5 · Điều chúng tôi chưa chắc
 - **Mẫu nhỏ:** mỗi contract chỉ có 60 task dev, k = 3. Một task chênh lệch đã là 0.0167 pass^k, nên những khác biệt cỡ vài task (như regression SQL 0.17 → 0.18) không phân biệt được với nhiễu.
