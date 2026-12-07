@@ -37,4 +37,9 @@ Task dev cùng dạng với task train (chỉ tách theo `task_id`), nên mức 
 [viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
 
 ## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+- **Mẫu nhỏ:** mỗi contract chỉ có 60 task dev, k = 3. Một task chênh lệch đã là 0.0167 pass^k, nên những khác biệt cỡ vài task (như regression SQL 0.17 → 0.18) không phân biệt được với nhiễu.
+- **Một lần train, một seed:** chỉ train một adapter (seed 21) và chạy bước 3 một lần với sampling temperature 0.7. Nhóm chưa đo độ dao động giữa các seed hay giữa các lần chạy, nên không có khoảng tin cậy cho 0.93 và 0.25.
+- **Dev cùng phân phối với train:** dev được tách theo `task_id` (0 task trùng), nhưng vẫn cùng loại yêu cầu, cùng 6 tool, cùng 5 luật, cùng database. Kết quả không nói được gì về yêu cầu kiểu mới, tool mới hay luật mới.
+- **Dữ liệu train chỉ tốt bằng checker:** adapter được train trên các trajectory checker v3 cho PASS. Nếu checker còn lỗ hổng thì lỗi đó cũng được học, và cũng có thể được chấm PASS ở dev. Nhóm chưa tự đọc bằng mắt các dòng PASS để kiểm tra.
+- **Thay đổi so với mặc định:** bước 3 chạy với `--batch 8` thay vì 16, vì lượt base few-shot làm T4 hết bộ nhớ. Batch chỉ đổi số chuỗi sinh song song; task, k, prompt và cách chấm giữ nguyên. Toàn bộ 5 run được chạy lại trong cùng một lệnh sau khi đổi batch.
+- **Máy:** train, so sánh và export đều chạy trên Colab T4 (fp16). Nhóm chưa kiểm tra kết quả có giữ nguyên trên GPU khác (bf16) hay không.
