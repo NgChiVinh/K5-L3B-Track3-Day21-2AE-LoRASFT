@@ -3,7 +3,7 @@
 Nhóm: 2AE · Ngô Chí Vĩnh (2A202603724), Phạm Lê Chuẩn (2A202603784) · Máy: Colab T4 (train, so sánh, export) · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-2AE-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter: https://drive.google.com/drive/folders/1tLEfuBqmwdIrKwhBEdcB49jmXSh39RAA?usp=sharing · GGUF: [điền link GGUF của B]
+Link adapter: https://drive.google.com/drive/folders/1tLEfuBqmwdIrKwhBEdcB49jmXSh39RAA?usp=sharing · GGUF (f16, Q8_0, Q4_K_M): https://drive.google.com/drive/folders/1K1VztujUvCazpbNzN5pLenfzrpTJCfjD
 Công cụ AI đã dùng: Claude Code (lập kế hoạch, hướng dẫn chạy, kiểm tra kết quả) [điền thêm công cụ B đã dùng, hoặc xoá ô này]
 
 ## 1 · Mask audit
@@ -29,10 +29,14 @@ Kết luận: **Có, trên contract tool.** Trên cùng 60 task dev và k = 3, a
 Task dev cùng dạng với task train (chỉ tách theo `task_id`), nên mức thắng này chỉ áp dụng cho đúng loại yêu cầu vận hành này.
 
 ## 4 · Export
+Chạy lại trên 30 task dev tool đầu tiên (`--limit 30`, k = 3), cùng task IDs với điểm trước export (`results/export.json`).
+
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+| trước export (HF, cùng 30 task) | — | 0.97 |
+| n21-f16.gguf | 1198.2 | 1.00 |
+| n21-Q8_0.gguf | 639.4 | 1.00 |
+| n21-Q4_K_M.gguf | 396.7 | 0.87 |
 
 [viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
 
