@@ -1,6 +1,6 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: [điền tên thành viên] · Máy: Colab T4 (train, so sánh, export) · Adapter: live do nhóm train
+Nhóm: 2AE · Ngô Chí Vĩnh (2A202603724), Phạm Lê Chuẩn (2A202603784) · Máy: Colab T4 (train, so sánh, export) · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-2AE-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
 Link adapter: https://drive.google.com/drive/folders/1tLEfuBqmwdIrKwhBEdcB49jmXSh39RAA?usp=sharing · GGUF: [điền link GGUF của B]
@@ -12,7 +12,7 @@ Công cụ AI đã dùng: Claude Code (lập kế hoạch, hướng dẫn chạy
 ## 2 · Train
 Config: r=16, α=32, all-linear, lr 2e-4, 1 epoch (effective batch 8, 130 step, seed 21, fp16 trên T4) · rows: 1040 (3.1% token được tính loss; pool 1058 → 782 PASS → 727 sau khử trùng) · thời gian: 11.0 phút.
 Split theo `task_id`: 360 task train / 60 task dev mỗi contract, task dev không vào train. Loss: 0.6453 (step 5) → 0.004 (step 130), xem `results/train_meta.json`.
-[viết 1–2 câu: loss nói gì, và vì sao không dùng nó để kết luận]
+Loss giảm từ 0.6453 xuống 0.004 sau 130 step, nghĩa là model đã chép lại gần như hoàn hảo 34.400 token quyết định (3.1% số token) trong chính dữ liệu train. Con số đó không cho biết model có gọi đúng tool và đúng luật trên task chưa từng thấy hay không; loss gần 0 còn có thể là dấu hiệu học thuộc. Vì vậy nhóm không chọn hay đánh giá adapter theo loss, mà dùng pass^k trên 60 task dev ở §3.
 
 ## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = 3)
 
@@ -24,7 +24,9 @@ Split theo `task_id`: 360 task train / 60 task dev mỗi contract, task dev khô
 | adapted | zero | 0.93 | 3481 |
 | regression: contract còn lại (sql, cùng prompt few) | base → adapted | 0.17 → 0.18 | |
 
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+Kết luận: **Có, trên contract tool.** Trên cùng 60 task dev và k = 3, adapted với prompt zero đạt pass^k 0.93, so với 0.25 của base dùng prompt tốt nhất (few-shot; base zero-shot chỉ đạt 0.07). Adapted còn rẻ hơn khoảng 4 lần: 3481 so với 14207 token cho mỗi task giải được, vì prompt không cần 4 ví dụ (1054 so với 1917 token prompt mỗi call) và có ít lượt hỏng hơn.
+Đổi lại, nhóm phải train 11 phút trên T4, rồi quản lý và export thêm một adapter. Trên contract SQL (không được train, cùng prompt few-shot), pass^k đi từ 0.17 lên 0.18, tức chênh 1 task trên 60. Mức này nằm trong độ nhiễu, nên nhóm chỉ kết luận là **không thấy regression**, chứ không nói SQL tốt lên. Riêng tỉ lệ câu trả lời SQL đúng định dạng tăng từ 0.67 lên 0.85, nhóm chưa giải thích được nguyên nhân.
+Task dev cùng dạng với task train (chỉ tách theo `task_id`), nên mức thắng này chỉ áp dụng cho đúng loại yêu cầu vận hành này.
 
 ## 4 · Export
 | file | MB | pass^k |

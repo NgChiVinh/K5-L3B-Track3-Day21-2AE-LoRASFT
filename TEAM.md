@@ -1,27 +1,22 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Tên nhóm: 2AE · Lớp: L3B · Repo: K5-L3B-Track3-Day21-2AE-LoRASFT
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
-
-Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
+| 1 | Ngô Chí Vĩnh (trưởng nhóm) | 2A202603724 | Train adapter (CP2), so sánh base vs adapted (CP3) | [có / chưa] |
+| 2 | Phạm Lê Chuẩn | 2A202603784 | Mask audit (CP1), export GGUF (CP4) | [có / chưa] |
 
 # Cá nhân
 
-Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
+## NgoChiVinh-2A202603724
 
-## NguyenVanA-2201234
-
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
+- Checkpoint đã làm: CP2, CP3
 - Đã làm gì: [viết 2–3 câu]
 - Đóng góp: [số]%
 
-## HoVaTen-MSSV
+## PhamLeChuan-2A202603784
 
-- Checkpoint đã làm: [điền]
+- Checkpoint đã làm: CP1, CP4
 - Đã làm gì: [viết 2–3 câu]
 - Đóng góp: [số]%
