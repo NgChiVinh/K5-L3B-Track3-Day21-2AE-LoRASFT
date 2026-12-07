@@ -1,9 +1,10 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Nhóm: [điền tên thành viên] · Máy: Colab T4 (train, so sánh, export) · Adapter: live do nhóm train
+Đường: LogiX · Model: Qwen3-0.6B
+Repo: K5-L3B-Track3-Day21-2AE-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
+Link adapter: https://drive.google.com/drive/folders/1tLEfuBqmwdIrKwhBEdcB49jmXSh39RAA?usp=sharing · GGUF: [điền link GGUF của B]
+Công cụ AI đã dùng: Claude Code (lập kế hoạch, hướng dẫn chạy, kiểm tra kết quả) [điền thêm công cụ B đã dùng, hoặc xoá ô này]
 
 ## 1 · Mask audit
 [viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]

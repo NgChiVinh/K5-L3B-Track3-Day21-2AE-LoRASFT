@@ -10,3 +10,10 @@ out/
 .DS_Store
 data/custom/
 examples/free/orders.jsonl
+
+# ghi chú nội bộ của nhóm, không nộp
+PHAN_CONG_LAB21.md
+# khoá API (RULES.md)
+.env
+*.gguf
+docs/superpowers/
