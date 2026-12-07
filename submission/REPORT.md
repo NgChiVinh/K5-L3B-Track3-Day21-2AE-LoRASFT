@@ -3,11 +3,11 @@
 Nhóm: 2AE · Ngô Chí Vĩnh (2A202603724), Phạm Lê Chuẩn (2A202603784) · Máy: Colab T4 (train, so sánh, export) · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen3-0.6B
 Repo: K5-L3B-Track3-Day21-2AE-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter: https://drive.google.com/drive/folders/1tLEfuBqmwdIrKwhBEdcB49jmXSh39RAA?usp=sharing · GGUF: [điền link GGUF của B]
-Công cụ AI đã dùng: Claude Code (lập kế hoạch, hướng dẫn chạy, kiểm tra kết quả) [điền thêm công cụ B đã dùng, hoặc xoá ô này]
+Link adapter: https://drive.google.com/drive/folders/1tLEfuBqmwdIrKwhBEdcB49jmXSh39RAA?usp=sharing · GGUF (f16, Q8_0, Q4_K_M): https://drive.google.com/drive/folders/1K1VztujUvCazpbNzN5pLenfzrpTJCfjD
+Công cụ AI đã dùng: Claude Code (lập kế hoạch, hướng dẫn chạy, kiểm tra kết quả); Codex (rà soát mask audit và hỗ trợ soạn báo cáo).
 
 ## 1 · Mask audit
-Ở mode mặc định, loss chỉ tính trên quyết định gọi tool cuối của assistant: 37/1194 token (3.1%); system prompt, user prompt và tool result bị mask. Tool result là phản hồi từ môi trường, không phải nội dung model cần tự sinh; nếu dùng `--mode everything`, cả 1194 token, kể cả tool result, sẽ bị tính loss. Khi render nguyên trajectory, chỉ 1/4 lượt có prefix khớp vì template Qwen3 thêm khối `<think></think>` rỗng ở lượt assistant cuối; pipeline tách mỗi quyết định thành một dòng train để quyết định cần học luôn là lượt cuối và có prefix đúng.
+Ở mode mặc định, loss chỉ tính trên quyết định gọi tool cuối của assistant: 37/1194 token (3.1%); system prompt, user prompt, các lượt trước và tool result đều bị mask. Tool result là phản hồi từ môi trường, không phải nội dung model cần tự sinh; nếu dùng `--mode everything`, cả 1194 token, kể cả tool result, sẽ bị tính loss. Khi render nguyên trajectory, chỉ 1/4 lượt có prefix khớp vì template Qwen3 thêm khối `<think></think>` rỗng ở lượt assistant cuối; pipeline tách mỗi quyết định thành một dòng train để quyết định cần học luôn là lượt cuối và có prefix đúng.
 
 ## 2 · Train
 Config: r=16, α=32, all-linear, lr 2e-4, 1 epoch (effective batch 8, 130 step, seed 21, fp16 trên T4) · rows: 1040 (3.1% token được tính loss; pool 1058 → 782 PASS → 727 sau khử trùng) · thời gian: 11.0 phút.
@@ -29,13 +29,16 @@ Kết luận: **Có, trên contract tool.** Trên cùng 60 task dev và k = 3, a
 Task dev cùng dạng với task train (chỉ tách theo `task_id`), nên mức thắng này chỉ áp dụng cho đúng loại yêu cầu vận hành này.
 
 ## 4 · Export
+Chạy lại trên 30 task dev tool đầu tiên (`--limit 30`, k = 3), cùng task IDs với điểm trước export (`results/export.json`).
+
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | 0.9333 |
-| n21-Q8_0.gguf | 639.4 | 1.0000 |
-| n21-Q4_K_M.gguf | 396.7 | 0.8667 |
+| trước export (HF, cùng 30 task) | — | 0.97 |
+| n21-f16.gguf | 1198.2 | 1.00 |
+| n21-Q8_0.gguf | 639.4 | 1.00 |
+| n21-Q4_K_M.gguf | 396.7 | 0.87 |
 
-Quá trình export sang định dạng `Q8_0` giữ nguyên chất lượng (thậm chí nhỉnh hơn do sai số mẫu nhỏ trên 30 task) trong khi giảm dung lượng xuống còn 639.4 MB, còn bản `Q4_K_M` giảm thêm dung lượng (396.7 MB) nên độ chính xác `pass^k` giảm nhẹ từ `0.9333` xuống `0.8667`. Chat template của Qwen được đóng gói đầy đủ bên trong metadata của file GGUF (đã kiểm chứng đạt 100% format đúng khi chạy trên `llama.cpp`).
+F16 và Q8_0 đều đạt pass^k 1.00 so với 0.97 trước export; chênh lệch này chỉ tương đương khoảng một task trên 30 và nằm trong nhiễu mẫu. Q4_K_M đạt 0.87 (giảm khoảng 3 task trên 30), còn chat template được đóng gói trong GGUF (`template_in_gguf: true`).
 
 ## 5 · Điều chúng tôi chưa chắc
 - **Mẫu nhỏ:** mỗi contract chỉ có 60 task dev, k = 3. Một task chênh lệch đã là 0.0167 pass^k, nên những khác biệt cỡ vài task (như regression SQL 0.17 → 0.18) không phân biệt được với nhiễu.
