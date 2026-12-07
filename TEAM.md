@@ -4,8 +4,8 @@ Tên nhóm: 2AE · Lớp: L3B · Repo: K5-L3B-Track3-Day21-2AE-LoRASFT
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Ngô Chí Vĩnh (trưởng nhóm) | 2A202603724 | Train adapter (CP2), so sánh base vs adapted (CP3) | [có / chưa] |
-| 2 | Phạm Lê Chuẩn | 2A202603784 | Mask audit (CP1), export GGUF (CP4) | [có / chưa] |
+| 1 | Ngô Chí Vĩnh (trưởng nhóm) | 2A202603724 | Train adapter (CP2), so sánh base vs adapted (CP3) | có |
+| 2 | Phạm Lê Chuẩn | 2A202603784 | Mask audit (CP1), export GGUF (CP4) | có |
 
 # Cá nhân
 
